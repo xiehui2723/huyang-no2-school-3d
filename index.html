@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>唐河县湖阳镇二初中 · 校园3D模型</title>
+<style>
+  :root{--bg:#0e1726;--panel:rgba(20,32,52,.82);--line:rgba(120,160,220,.25);--txt:#eaf2ff;--sub:#9db4d6;--accent:#4fc3f7}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--txt)}
+  #scene{position:absolute;inset:0}
+  .panel{position:absolute;left:18px;top:18px;z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;backdrop-filter:blur(8px);max-width:320px}
+  .panel h1{font-size:17px;letter-spacing:.5px;margin-bottom:6px}
+  .panel p{font-size:12.5px;color:var(--sub);line-height:1.7}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:11.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  .legend{position:absolute;right:18px;bottom:18px;z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(8px)}
+  .legend h3{font-size:13px;margin-bottom:8px}
+  .legend li{list-style:none;font-size:12px;color:var(--sub);display:flex;align-items:center;gap:8px;margin:5px 0}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .toolbar{position:absolute;right:18px;top:18px;z-index:10;display:flex;gap:8px}
+  .btn{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 13px;font-size:12.5px;cursor:pointer;backdrop-filter:blur(8px)}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;color:var(--sub);background:rgba(20,32,52,.6);padding:6px 14px;border-radius:999px;border:1px solid var(--line)}
+  @media (max-width:720px){.panel{max-width:230px;padding:12px}.panel h1{font-size:14px}.legend{display:none}}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div class="panel">
+  <h1>唐河县湖阳镇二初中 · 校园3D模型</h1>
+  <p>基于校园常见布局搭建的示意模型：教学区、办公区、运动区、景观绿化一体呈现。可旋转、缩放、平移查看。</p>
+  <div class="tags"><span class="tag">教学楼</span><span class="tag">办公楼</span><span class="tag">操场</span><span class="tag">篮球场</span><span class="tag">校门</span><span class="tag">绿化</span></div>
+</div>
+<div class="toolbar"><button class="btn" id="btnRotate">自动旋转：关</button><button class="btn" id="btnReset">复位视角</button></div>
+<div class="legend">
+  <h3>图例</h3>
+  <ul>
+    <li><span class="dot" style="background:#e8b04b"></span>教学/办公楼（黄墙）</li>
+    <li><span class="dot" style="background:#7fb3e0"></span>教学楼辅楼（蓝顶）</li>
+    <li><span class="dot" style="background:#67b86b"></span>绿化草坪 / 树木</li>
+    <li><span class="dot" style="background:#c98a5a"></span>田径跑道（土红）</li>
+    <li><span class="dot" style="background:#3d7dd8"></span>篮球场（蓝面）</li>
+    <li><span class="dot" style="background:#d8d2c4"></span>道路 / 广场</li>
+  </ul>
+</div>
+<div class="hint">鼠标左键拖动旋转 · 滚轮缩放 · 右键拖动平移</div>
+<script type="importmap">
+{"imports":{"three":"https://fastly.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://fastly.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const container = document.getElementById('scene');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0e1726);
+scene.fog = new THREE.Fog(0x0e1726, 180, 420);
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 1, 1000);
+camera.position.set(95,80,110);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI/2.05; controls.minDistance = 30; controls.maxDistance = 260;
+controls.target.set(0,0,0);
+const hemi = new THREE.HemisphereLight(0xbcd8ff,0x3a4a3a,0.9); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff2d8,1.6);
+sun.position.set(80,120,60); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-120; sun.shadow.camera.right=120; sun.shadow.camera.top=120; sun.shadow.camera.bottom=-120;
+scene.add(sun);
+const mat = {
+  ground:new THREE.MeshStandardMaterial({color:0x5d8a5a,roughness:1}),
+  road:new THREE.MeshStandardMaterial({color:0xd8d2c4,roughness:.95}),
+  wall:new THREE.MeshStandardMaterial({color:0xe8b04b,roughness:.8}),
+  wall2:new THREE.MeshStandardMaterial({color:0xf3d9a7,roughness:.8}),
+  roof:new THREE.MeshStandardMaterial({color:0x4a6b8c,roughness:.7}),
+  glass:new THREE.MeshStandardMaterial({color:0x9fd3ef,roughness:.3,metalness:.1}),
+  track:new THREE.MeshStandardMaterial({color:0xc98a5a,roughness:.95}),
+  court:new THREE.MeshStandardMaterial({color:0x3d7dd8,roughness:.9}),
+  line:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8}),
+  trunk:new THREE.MeshStandardMaterial({color:0x7a5230,roughness:1}),
+  leaf:new THREE.MeshStandardMaterial({color:0x3f8f4a,roughness:1}),
+  leaf2:new THREE.MeshStandardMaterial({color:0x57a95c,roughness:1}),
+  gate:new THREE.MeshStandardMaterial({color:0x8a97a8,roughness:.6,metalness:.3}),
+  fence:new THREE.MeshStandardMaterial({color:0x6e7d8f,roughness:.7,metalness:.2})
+};
+function box(w,h,d,material,x,y,z,opts={}){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+  m.position.set(x,y+h/2,z); m.castShadow=opts.cast!==false; m.receiveShadow=true;
+  scene.add(m); return m;
+}
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,220),mat.ground);
+ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+box(14,0.1,150,mat.road,0,0.02,0,{cast:false});
+box(180,0.1,12,mat.road,0,0.02,0,{cast:false});
+box(220,0.1,6,mat.road,0,0.02,96,{cast:false});
+box(220,0.1,6,mat.road,0,0.02,-96,{cast:false});
+function teachingBuilding(x,z,w,d,floors){
+  const g=new THREE.Group();
+  const wallH=floors*3.2;
+  const body=new THREE.Mesh(new THREE.BoxGeometry(w,wallH,d),mat.wall);
+  body.position.y=wallH/2; body.castShadow=body.receiveShadow=true; g.add(body);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(w+1,0.6,d+1),mat.roof);
+  roof.position.y=wallH+0.3; roof.castShadow=true; g.add(roof);
+  const cols=Math.floor(w/4);
+  for(let f=0;f<floors;f++){
+    for(let c=0;c<cols;c++){
+      const wx=-w/2+2+c*(w-4)/Math.max(cols-1,1);
+      const wy=1.6+f*3.2;
+      for(const side of [-1,1]){
+        const win=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.4,0.15),mat.glass);
+        win.position.set(wx,wy,side*(d/2+0.08)); g.add(win);
+      }
+    }
+  }
+  const door=new THREE.Mesh(new THREE.BoxGeometry(2.6,2.6,0.2),mat.roof);
+  door.position.set(0,1.3,d/2+0.1); g.add(door);
+  g.position.set(x,0,z); scene.add(g); return g;
+}
+teachingBuilding(-55,-55,34,14,3);
+teachingBuilding(0,-55,34,14,3);
+teachingBuilding(55,-55,34,14,3);
+teachingBuilding(-45,-20,30,13,3);
+teachingBuilding(45,-20,30,13,3);
+const admin=new THREE.Group();
+{
+  const body=new THREE.Mesh(new THREE.BoxGeometry(26,11,14),mat.wall2);
+  body.position.y=5.5; body.castShadow=body.receiveShadow=true; admin.add(body);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(27,0.6,15),mat.roof);
+  roof.position.y=11.3; admin.add(roof);
+  for(let f=0;f<3;f++){
+    for(let c=0;c<6;c++){
+      const wx=-11+c*4.4;
+      const win=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.3,0.15),mat.glass);
+      win.position.set(wx,2+f*3.2,7.08); admin.add(win);
+    }
+  }
+  admin.position.set(60,0,30); scene.add(admin);
+}
+function trackField(cx,cz){
+  const track=new THREE.Mesh(new THREE.CylinderGeometry(26,26,0.15,64),mat.track);
+  track.position.set(cx,0.08,cz); track.receiveShadow=true; scene.add(track);
+  const inner=new THREE.Mesh(new THREE.CylinderGeometry(19,19,0.17,64),mat.ground);
+  inner.position.set(cx,0.09,cz); inner.receiveShadow=true; scene.add(inner);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(22.5,0.25,8,80),mat.line);
+  ring.rotation.x=Math.PI/2; ring.position.set(cx,0.2,cz); scene.add(ring);
+  const mid=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.05,30),mat.line);
+  mid.position.set(cx,0.22,cz); scene.add(mid);
+}
+trackField(-55,35);
+function basketballCourt(x,z){
+  const g=new THREE.Group();
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(24,0.15,15),mat.court);
+  floor.position.y=0.08; floor.receiveShadow=true; g.add(floor);
+  const e1=new THREE.Mesh(new THREE.BoxGeometry(24,0.05,0.25),mat.line); e1.position.set(0,0.2,7.4); g.add(e1);
+  const e2=e1.clone(); e2.position.z=-7.4; g.add(e2);
+  const e3=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.05,15),mat.line); e3.position.set(11.9,0.2,0); g.add(e3);
+  const e4=e3.clone(); e4.position.x=-11.9; g.add(e4);
+  const mid=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.05,15),mat.line); mid.position.set(0,0.2,0); g.add(mid);
+  const circle=new THREE.Mesh(new THREE.TorusGeometry(2.2,0.12,8,40),mat.line);
+  circle.rotation.x=Math.PI/2; circle.position.y=0.22; g.add(circle);
+  g.position.set(x,0,z); scene.add(g);
+}
+basketballCourt(20,55); basketballCourt(50,55);
+{
+  const gate=new THREE.Group();
+  const pillarL=new THREE.Mesh(new THREE.BoxGeometry(3,9,3),mat.gate); pillarL.position.set(-8,4.5,0); gate.add(pillarL);
+  const pillarR=pillarL.clone(); pillarR.position.x=8; gate.add(pillarR);
+  const lintel=new THREE.Mesh(new THREE.BoxGeometry(20,2.5,3),mat.gate); lintel.position.y=9; gate.add(lintel);
+  const sign=new THREE.Mesh(new THREE.BoxGeometry(16,2,0.3),mat.wall2); sign.position.set(0,9,1.6); gate.add(sign);
+  gate.position.set(0,0,96); scene.add(gate);
+}
+function fence(x,z,w,d){ box(w,1.4,d,mat.fence,x,0.1,z,{cast:false}); }
+fence(0,-98,220,1.2); fence(0,98,220,1.2); fence(-108,0,1.2,196); fence(108,0,1.2,196);
+function tree(x,z,s=1){
+  const g=new THREE.Group();
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.4*s,0.5*s,2.4*s,8),mat.trunk);
+  trunk.position.y=1.2*s; trunk.castShadow=true; g.add(trunk);
+  const crown=new THREE.Mesh(new THREE.SphereGeometry(1.8*s,12,10),Math.random()>.5?mat.leaf:mat.leaf2);
+  crown.position.y=3.2*s; crown.castShadow=true; g.add(crown);
+  g.position.set(x,0,z); scene.add(g);
+}
+const treeSpots=[[-18,-40],[18,-40],[-18,-5],[18,-5],[-18,30],[18,30],[-30,35],[-30,55],[-80,10],[-80,60],[80,10],[80,50],[-60,-75],[-20,-75],[20,-75],[60,-75],[-40,75],[40,75],[-90,30],[90,30],[-70,-10],[70,-10]];
+treeSpots.forEach(([x,z],i)=>tree(x,z,0.9+(i%3)*0.15));
+for(let i=0;i<6;i++){
+  const bed=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,0.5,16),mat.leaf2);
+  bed.position.set(-12+i*4.8,0.25,-37); bed.receiveShadow=true; scene.add(bed);
+}
+function makeLabel(text,x,y,z){
+  const cv=document.createElement('canvas'); cv.width=256; cv.height=64;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='rgba(20,32,52,.85)'; ctx.roundRect(2,2,252,60,12); ctx.fill();
+  ctx.fillStyle='#eaf2ff'; ctx.font='bold 26px "Microsoft YaHei",sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(text,128,34);
+  const tex=new THREE.CanvasTexture(cv);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));
+  sp.scale.set(18,4.5,1); sp.position.set(x,y,z); scene.add(sp);
+}
+makeLabel('教学楼',-55,13,-55); makeLabel('教学楼',0,13,-55); makeLabel('教学楼',55,13,-55);
+makeLabel('办公楼',60,14,30); makeLabel('田径场',-55,4,35); makeLabel('篮球场',35,4,55); makeLabel('校门',0,13,96);
+let autoRotate=false;
+document.getElementById('btnRotate').onclick=()=>{autoRotate=!autoRotate; controls.autoRotate=autoRotate; controls.autoRotateSpeed=1.2; document.getElementById('btnRotate').textContent='自动旋转：'+(autoRotate?'开':'关');};
+document.getElementById('btnReset').onclick=()=>{camera.position.set(95,80,110); controls.target.set(0,0,0); controls.update();};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);});
+function animate(){requestAnimationFrame(animate); controls.update(); renderer.render(scene,camera);}
+animate();
+</script>
+</body>
+</html>
